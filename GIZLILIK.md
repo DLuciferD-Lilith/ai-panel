@@ -40,7 +40,7 @@ Senin açtığın hizmetlerin bağlantıları:
 ## Verilerini silmek
 
 - **Web girişleri:** Ayarlar > Web oturumlarını temizle.
-- **Panel verileri:** Windows'ta program kaldırılırken verilerin silinip silinmeyeceği sorulur. "Hayır" dersen yerinde kalır. "Evet" dersen kalıcı olarak silinir. Panel C: dışındaki bir diske kuruluysa buna Claude Code, Codex ve Gemini'nin hafızası ve konuşma geçmişi de dahildir.
+- **Panel verileri:** Windows'ta program kaldırılırken verilerin silinip silinmeyeceği sorulur. "Hayır" dersen yerinde kalır. "Evet" dersen kalıcı olarak silinir. 1.2.6 veya daha eski bir sürüm Claude Code, Codex ya da Gemini verilerini panelin veri klasörüne taşıdıysa buna onların hafızası ve konuşma geçmişi de dahildir.
 - **macOS'ta** yukarıdaki klasörü elle silebilirsin.
 - **Hizmetlerin sunucularındaki veriler** için ilgili şirketin hesap ayarlarını kullan.
 

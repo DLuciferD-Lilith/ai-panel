@@ -40,7 +40,7 @@ Connections made by the services you open:
 ## Deleting your data
 
 - **Web logins:** Settings > Clear web sessions.
-- **Panel data:** On Windows, the uninstaller asks whether to delete your data. "No" keeps it. "Yes" deletes it permanently. If the panel is installed on a drive other than C:, this includes the memory and conversation history of Claude Code, Codex and Gemini.
+- **Panel data:** On Windows, the uninstaller asks whether to delete your data. "No" keeps it. "Yes" deletes it permanently. If version 1.2.6 or earlier moved your Claude Code, Codex or Gemini data into the panel's data folder, this includes their memory and conversation history.
 - **On macOS**, delete the folder listed above manually.
 - **For data on the services' servers**, use the account settings of the company concerned.
 

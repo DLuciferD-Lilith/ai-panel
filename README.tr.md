@@ -55,9 +55,9 @@ Panelin çalışması için bilgisayarında [Claude Code](https://code.claude.co
 
 İndirdiğin `AIPanel-Setup-x.y.z.exe` dosyasını çalıştır. Uygulama henüz dijital olarak imzalanmadığı için Windows "Windows bilgisayarınızı korudu" uyarısını gösterebilir. Bu durumda önce **Ek bilgi**, ardından **Yine de çalıştır** seçeneğine tıkla.
 
-Bilgisayarında ikinci bir dahili disk varsa uygulama o diske kurulur. Panel ilk açılışta Claude Code, Codex ve Gemini'ye ait ayarları, geçmişi ve giriş bilgilerini C diskinden uygulamanın yanına taşır. Böylece Windows'u yeniden kurduğunda bu veriler kaybolmaz. **Kurulumdan önce `.claude` klasörünü yedeklemeni öneririz.**
+Bilgisayarında ikinci bir dahili disk varsa uygulama o diske kurulur. Panel kendi ayarlarını ve giriş bilgilerini uygulamanın yanındaki `AI Panel Verileri` klasöründe tutar. Mevcut Claude Code, Codex ve Gemini verilerini taşımaz, bu dosyalar oldukları yerde kalır.
 
-Uygulamayı kaldırırken verilerinin de silinip silinmeyeceği sorulur ve varsayılan yanıt **Hayır**'dır. Uygulama ikinci diskte kuruluysa **Evet** seçeneği Claude Code, Codex ve Gemini geçmişini ve giriş bilgilerini de kalıcı olarak siler.
+Uygulamayı kaldırırken verilerinin de silinip silinmeyeceği sorulur ve varsayılan yanıt **Hayır**'dır. **Evet** seçeneği panelin veri klasöründeki her şeyi kalıcı olarak siler. 1.2.6 veya daha eski bir sürüm Claude Code, Codex ya da Gemini verilerini bu klasöre taşıdıysa o geçmiş ve giriş bilgileri de silinir.
 
 ### macOS (12 ve üzeri)
 

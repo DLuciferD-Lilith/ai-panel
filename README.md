@@ -55,9 +55,9 @@ The panel needs [Claude Code](https://code.claude.com/docs), [Node.js](https://n
 
 Run the `AIPanel-Setup-x.y.z.exe` file you downloaded. The app is not code-signed yet, so Windows may show the message "Windows protected your PC". If it does, click **More info** and then **Run anyway**.
 
-If your computer has a second internal drive, the app is installed there. The first time it starts, the panel moves your Claude Code, Codex and Gemini settings, history and sign-ins from drive C to a folder next to the app, so you don't lose them if you reinstall Windows. **We recommend backing up your `.claude` folder before you install.**
+If your computer has a second internal drive, the app is installed there. The panel keeps its own settings and sign-ins in the `AI Panel Verileri` folder next to the app. It does not move your existing Claude Code, Codex and Gemini data; those files stay where they are.
 
-When you uninstall the app, you are asked whether to delete your data as well, and the default answer is **No**. If the app is installed on a second drive, choosing **Yes** also permanently deletes your Claude Code, Codex and Gemini history and sign-ins.
+When you uninstall the app, you are asked whether to delete your data as well, and the default answer is **No**. Choosing **Yes** permanently deletes everything in the panel's data folder. If version 1.2.6 or earlier moved your Claude Code, Codex or Gemini data there, that history and those sign-ins are deleted too.
 
 ### macOS (12 or later)
 
