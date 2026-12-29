@@ -4,7 +4,7 @@
 
 [English](README.md) · Türkçe
 
-Projeni seç, başlat ve komut ezberlemeden yapay zekâ ajanınla gerçek bir terminalde çalış. Ücretsiz ve açık kaynak; Windows ve macOS için.
+Projeni seç, başlat ve komut ezberlemeden yapay zekâ ajanınla gerçek bir terminalde çalış. Ücretsiz ve kaynak kodu herkese açık; Windows ve macOS için.
 
 > Resmî olmayan bir projedir. Anthropic, OpenAI ve Google ile bağlantılı değildir; onlar tarafından desteklenmez.
 >
@@ -96,4 +96,6 @@ Arayüz düz JavaScript; Electron, xterm.js ve node-pty kullanır. Kod açıklam
 
 ## Lisans
 
-[MIT](LICENSE). Claude, ChatGPT, Codex, Gemini ve diğer adlar sahiplerine aittir, yalnızca uyumluluğu anlatmak için kullanılır.
+[MIT + Commons Clause](LICENSE). AI Panel'i ücretsiz kullanabilir, değiştirebilir ve paylaşabilirsin; ancak onu ya da temelde ona dayanan bir ürünü veya hizmeti satamazsın. Paylaşırken lisans metnini koru.
+
+Claude, ChatGPT, Codex, Gemini ve diğer adlar sahiplerine aittir, yalnızca uyumluluğu anlatmak için kullanılır.

@@ -4,7 +4,7 @@
 
 English · [Türkçe](README.tr.md)
 
-Pick a project, press start, and work with your AI agent in a real terminal, without memorizing commands. Free and open source, for Windows and macOS.
+Pick a project, press start, and work with your AI agent in a real terminal, without memorizing commands. Free, with public source code, for Windows and macOS.
 
 > Unofficial project. Not affiliated with, endorsed by or sponsored by Anthropic, OpenAI or Google.
 >
@@ -96,4 +96,6 @@ The interface uses plain JavaScript with Electron, xterm.js and node-pty. Code c
 
 ## License
 
-[MIT](LICENSE). Claude, ChatGPT, Codex, Gemini and other names belong to their owners and are used only to describe compatibility.
+[MIT with the Commons Clause](LICENSE). You may use, change and share AI Panel for free, but you may not sell it or a product or service based mainly on it. Keep the license text when you share it.
+
+Claude, ChatGPT, Codex, Gemini and other names belong to their owners and are used only to describe compatibility.
