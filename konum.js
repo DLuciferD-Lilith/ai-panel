@@ -159,14 +159,32 @@ function calisiyor() {
   return new Promise((coz) => execFile(path.join(SIS, 'tasklist.exe'), ['/FO', 'CSV', '/NH'], { windowsHide: true, encoding: 'utf8', maxBuffer: 8 << 20 },
     (err, out) => coz(err ? true : /^"(claude|codex|gemini)\.exe"/im.test(out))));
 }
+// Tamamı kopyalanıp silinemeyen eski klasör (başka bir program kullanıyor): yeni yer geçerlidir, yalnızca silinmesi kalmıştır.
+// İşarette klasörün kimliği durur; aynı adla sonradan oluşan başka bir klasör kopyalanmadan silinmez.
+const isaretYolu = (yeniAd) => path.join(d.kok, '.silinecek-' + yeniAd);
+const kimlik = (p) => { const s = fs.lstatSync(p, { bigint: true }); return `${s.dev}:${s.ino}`; };
+function artikMi(ara, yeniAd) {
+  try { return fs.readFileSync(isaretYolu(yeniAd), 'utf8') === kimlik(ara); } catch { return false; }
+}
+function sil(p) {
+  try { fs.rmSync(p, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); return true; } catch (e) {
+    d.gunluk('eski klasör silinemedi, yeni yer kullanılıyor; sonraki açılışta yeniden denenecek:', e);
+    return false;
+  }
+}
+function artikSil(ara, yeniAd) { if (sil(ara)) fs.rmSync(isaretYolu(yeniAd), { force: true }); }
 function tasinacakVar() {
   if (!d.kok) return false;
-  if (ARACLAR.some(([ad]) => (bilgi(path.join(ev(), ad)) && !baglanti(path.join(ev(), ad))) || bilgi(path.join(ev(), ad + '.tasiniyor')))) return true;
+  if (ARACLAR.some(([ad, y]) => {
+    const eski = path.join(ev(), ad), ara = eski + '.tasiniyor';
+    return (bilgi(eski) && !baglanti(eski)) || (bilgi(ara) && !artikMi(ara, y));
+  })) return true;
   if (bilgi(path.join(ev(), '.claude.json'))) return true;
   return fs.readdirSync(ev()).some((x) => /^\.claude-h[a-z0-9]{4,16}$/.test(x));
 }
 async function aracTasi(ad, yeniAd, ilerle) {
   const eski = path.join(ev(), ad), ara = eski + '.tasiniyor', hedef = path.join(d.kok, yeniAd);
+  if (artikMi(ara, yeniAd)) artikSil(ara, yeniAd);
   const s = bilgi(eski);
   if (s && s.isSymbolicLink()) {
     // Bağlantı bizim değilse (kullanıcı kendisi taşımışsa) ve yeri duruyorsa dokunulmaz
@@ -178,7 +196,7 @@ async function aracTasi(ad, yeniAd, ilerle) {
   const cakisan = path.join(d.kok, 'cakisan', damga(), yeniAd);
   const ilk = !klasor(hedef);
   for (const k of [ara, eski]) {
-    if (!bilgi(k) || baglanti(k)) continue;
+    if (!bilgi(k) || baglanti(k) || (k === ara && artikMi(ara, yeniAd))) continue;
     try {
       await birlestir(k, hedef, cakisan, ilerle);
     } catch (e) {
@@ -186,7 +204,12 @@ async function aracTasi(ad, yeniAd, ilerle) {
       if (k === ara && !bilgi(eski)) fs.renameSync(ara, eski);
       throw e;
     }
-    fs.rmSync(k, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+    // Kopya tamam: yeni yer geçerli. Önce bağlantı kurulur; eski klasör silinemezse taşıma yine de tamamlanmış sayılır
+    if (k === ara) {
+      if (!bilgi(eski)) fs.symlinkSync(hedef, eski, 'junction');
+      fs.writeFileSync(isaretYolu(yeniAd), kimlik(ara));
+      artikSil(ara, yeniAd);
+    } else sil(k);
   }
   if (!klasor(hedef)) { if (ad !== '.claude') return null; fs.mkdirSync(hedef, { recursive: true }); }
   if (!bilgi(eski)) fs.symlinkSync(hedef, eski, 'junction');
@@ -222,7 +245,7 @@ async function tasi(ilerle = () => {}) {
     // İçindeki ortak klasör bağlantıları taşınmaz, hesapHazirla yeniden kurar
     for (const g of fs.readdirSync(a)) if (baglanti(path.join(a, g))) fs.unlinkSync(path.join(a, g));
     await birlestir(a, path.join(d.kok, m[1]), path.join(d.kok, 'cakisan', damga(), m[1]), ilerle);
-    fs.rmSync(a, { recursive: true, force: true });
+    sil(a);
   }
   for (const [ad, y] of ARACLAR.slice(1)) {
     try { await aracTasi(ad, y, ilerle); } catch (e) { d.gunluk(`${ad} taşınamadı:`, e); }
@@ -234,6 +257,10 @@ function hazirMi() {
   const h = path.join(d.kok, 'claude'), b = path.join(ev(), '.claude');
   if (!klasor(h) || !baglanti(b) || !ayniYol(hedefi(b), h)) return false;
   d.claude = h;
+  for (const [ad, y] of ARACLAR) {
+    const ara = path.join(ev(), ad + '.tasiniyor');
+    if (artikMi(ara, y)) artikSil(ara, y);
+  }
   return true;
 }
 // Panel dışındaki terminaller de .claude.json'u C'ye yazmasın

@@ -7,6 +7,8 @@ English · [Türkçe](README.tr.md)
 Pick a project, press start, and work with your AI agent in a real terminal, without memorizing commands. Free and open source, for Windows and macOS.
 
 > Unofficial project. Not affiliated with, endorsed by or sponsored by Anthropic, OpenAI or Google.
+>
+> **Note:** The ChatGPT (Codex) and Gemini sections have not been tested yet and may not work as expected.
 
 ![AI Panel home screen](docs/images/home-dark.jpg)
 
@@ -26,6 +28,7 @@ Switch between Claude, ChatGPT and Gemini with the rings at the top left (Ctrl+1
 - **Files and images:** drag and drop files, or paste an image from the clipboard.
 - **Model picker:** the list comes from your installed Claude Code, so new models appear when you update it.
 - **Usage at a glance:** today's tokens, the session limit and the weekly limit.
+- **Subscription renewal:** The panel cannot read your renewal date, so you need to set it yourself: click the renewal card at the bottom left and choose the date from the menu. After that it counts down and repeats every month. If you cancelled your subscription, mark it in the same menu.
 - **Multiple accounts:** add your own Claude accounts and switch without signing out.
 - **Notifications:** know when Claude finishes, needs approval, or has produced a new build.
 - **Looks:** dark and light themes; English, Turkish and German.
@@ -54,6 +57,8 @@ Run `AIPanel-Setup-x.y.z.exe`. The app is not code-signed yet, so Windows may sh
 
 If you have a second internal drive, the installer places the app there. On first start it then moves your Claude Code, Codex and Gemini data (settings, history and sign-ins) from drive C next to the app, so it survives a Windows reinstall. **Back up your `.claude` folder first.**
 
+When you uninstall, you are asked whether to delete your data. The default is **No**. If the app is on a second drive, choosing **Yes** also permanently deletes your Claude Code, Codex and Gemini history and sign-ins.
+
 ### macOS (12 or later)
 
 Open the `.dmg` and drag AI Panel to Applications. If macOS blocks it, go to **System Settings → Privacy & Security** and click **Open Anyway**. Tested on Intel; not yet tested on Apple silicon.
@@ -69,14 +74,14 @@ Get-FileHash .\AIPanel-Setup-x.y.z.exe -Algorithm SHA256
 ## Privacy and security
 
 - The panel has no server, no analytics and no ads. The developer receives no data.
-- Settings and sign-ins stay on your computer.
+- Settings and sign-ins stay on your computer. Details: [Privacy and disclaimer](PRIVACY.md).
 - If you sign in on the Claude Web tab, the panel uses that session to read your usage limits and the open chat's length from claude.ai. This is not an official API and may stop working.
 - What you send to Claude, ChatGPT or Gemini is covered by those companies' terms.
 - Camera and microphone access are always denied.
 - Programs in a project folder cannot replace the real `claude`, `codex` or `gemini`. To run a script in the panel's terminal on Windows, type `.\script.bat`.
 - There is no automatic update. Check Releases for new versions.
 
-Found a security problem? Please report it privately from the **Security** tab.
+Found a security problem? Please report it privately from the **Security** tab. See [SECURITY.md](SECURITY.md).
 
 ## Build from source
 

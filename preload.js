@@ -68,6 +68,8 @@ contextBridge.exposeInMainWorld('panel', {
   arkaPlanSil: (p) => ipcRenderer.invoke('arkaPlan:sil', p),         // resmi Arka Plan Silici'de aç
   gereksinimDurum: () => ipcRenderer.invoke('gereksinim:durum'),     // Node.js / Git / Claude Code kurulu mu
   gereksinimKur: (id) => ipcRenderer.invoke('gereksinim:kur', id),
+  surum: () => ipcRenderer.invoke('surum'),
+  yasalAc: (hangi) => ipcRenderer.invoke('yasal:ac', hangi),         // 'gizlilik' | 'lisans'
   yenidenBaslat: () => ipcRenderer.invoke('yenidenBaslat'),
   resimYeni: (fn) => ipcRenderer.on('resim:yeni', (_e, r) => fn(r)),   // web'den indirilen resim kaydedildi
 });

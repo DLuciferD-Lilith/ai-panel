@@ -1,7 +1,7 @@
 {
   "name": "ai-panel",
   "productName": "AI Panel",
-  "version": "1.2.2",
+  "version": "1.2.4",
   "description": "Unofficial desktop panel for Claude Code, Codex CLI and Gemini CLI (Windows and macOS)",
   "main": "main.js",
   "private": true,
@@ -45,6 +45,20 @@
       "!**/*.map",
       "!**/*.yedek*",
       "!node_modules/node-pty/{src,deps,third_party,scripts,build/deps}/**"
+    ],
+    "extraResources": [
+      {
+        "from": "LICENSE",
+        "to": "yasal/LICENSE.txt"
+      },
+      {
+        "from": "GIZLILIK.md",
+        "to": "yasal/GIZLILIK.txt"
+      },
+      {
+        "from": "PRIVACY.md",
+        "to": "yasal/PRIVACY.txt"
+      }
     ],
     "asarUnpack": [
       "node_modules/node-pty/**"

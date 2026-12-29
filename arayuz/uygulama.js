@@ -1698,6 +1698,10 @@ $('#ayarResimSec').onclick = async () => {
 };
 $('#ayarResimSifirla').onclick = async () => { await window.panel.resimKokuSifirla(); durum.ayar.resimKlasoru = ''; ayarlariCiz(); };
 // Web oturumu temizleme: ilk tık onay ister (3 sn), ikinci tık siler ve açık sayfayı yeniden yükler
+window.panel.surum().then((s) => { $('#panelSurum').textContent = s; });
+for (const [id, hangi] of [['#gizlilikAc', 'gizlilik'], ['#lisansAc', 'lisans']]) {
+  $(id).onclick = async () => { if (!(await window.panel.yasalAc(hangi))) bildir(t('Dosya açılamadı')); };
+}
 $$('#webTemizle button').forEach((b) => {
   const ad0 = b.textContent;
   b.onclick = async () => {

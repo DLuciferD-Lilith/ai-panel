@@ -385,6 +385,15 @@ ipc('gereksinim:kur', async (id) => {
   // ok değilse ama kurulum başarılı döndüyse, PATH ancak yeniden başlatınca geliyordur
   return { ok, yenidenBaslat: !ok && r.kod === 0, hata: ok ? '' : r.cikti.trim().split(/\r?\n/).filter(Boolean).slice(-1)[0] || String(r.kod) };
 });
+// Ayarlar > Hakkında: metinler kurulumla gelir (package.json extraResources), sistemin metin düzenleyicisinde açılır
+ipc('surum', () => app.getVersion());
+ipc('yasal:ac', async (hangi) => {
+  const ad = hangi === 'lisans' ? 'LICENSE' : (ayarOku().dil || 'tr') === 'tr' ? 'GIZLILIK' : 'PRIVACY';
+  const f = app.isPackaged ? path.join(process.resourcesPath, 'yasal', ad + '.txt') : path.join(__dirname, ad === 'LICENSE' ? ad : ad + '.md');
+  const h = await shell.openPath(f);
+  if (h) hataYaz('yasal metin:', h);
+  return !h;
+});
 ipc('yenidenBaslat', () => { app.relaunch(); app.exit(0); });
 
 // 4) Ayarlar > Web oturumları: çıkış yapar, çerezleri, kayıtlı verileri ve önbelleği siler
