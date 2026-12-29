@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="tr" data-tema="koyu">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://claude.ai https://chatgpt.com https://gemini.google.com; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>AI Panel</title>
+  <link rel="stylesheet" href="../node_modules/@xterm/xterm/css/xterm.css">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <!-- ============ üst çubuk ============ -->
+  <header class="ust">
+    <div class="marka">
+      <span class="marka-ad">AI Panel</span>
+      <!-- yapay zekâ geçişi: halkalar tepsinin üstünde, yarısı tepsinin dışına taşar -->
+      <div class="halkalar" id="halkalar" role="tablist" aria-label="Yapay zekâ">
+        <button class="halka claude secili" data-mod="claude" role="tab" title="Claude · Code ve Web"></button>
+        <button class="halka gpt" data-mod="gpt" role="tab" title="ChatGPT · Codex ve Web"></button>
+        <button class="halka gemini" data-mod="gemini" role="tab" title="Gemini · CLI ve Web"></button>
+      </div>
+    </div>
+    <nav class="menuler" id="menuler">
+      <button data-menu="dosya">Dosya</button>
+      <button data-menu="duzen">Düzen</button>
+      <button data-menu="gorunum">Görünüm</button>
+      <button data-menu="terminal">Terminal</button>
+      <button data-menu="yardim">Yardım</button>
+    </nav>
+    <button class="kullanim" id="kullanim" title="Kullanım limitleri">
+      <span class="gunluk">
+        <span class="gunluk-ikon" data-ikon="kivilcim" data-boyut="13"></span>
+        <span class="gunluk-yazi"><small>Bugün</small><b id="gunlukToken">—</b></span>
+        <span class="gunluk-yazi"><small>Önbellek</small><b id="gunlukOnbellek">—</b></span>
+      </span>
+      <span class="kullanim-ayrac"></span>
+      <span class="olcer" id="olcerOturum">
+        <span class="olcer-ikon" data-ikon="kivilcim" data-boyut="14"></span>
+        <span class="olcer-govde">
+          <span class="olcer-ust"><span>Oturum <em></em></span><b>—</b></span>
+          <span class="olcer-cubuk"><i></i></span>
+        </span>
+      </span>
+      <span class="kullanim-ayrac"></span>
+      <span class="olcer" id="olcerHafta">
+        <span class="olcer-ikon" data-ikon="saat" data-boyut="15"></span>
+        <span class="olcer-govde">
+          <span class="olcer-ust"><span>Bu hafta <em></em></span><b>—</b></span>
+          <span class="olcer-cubuk"><i></i></span>
+        </span>
+      </span>
+    </button>
+    <div class="bosluk"></div>
+    <button class="ikon-btn" id="temaBtn" title="Açık / koyu tema"></button>
+    <button class="ikon-btn" id="ayarBtn" title="Ayarlar" data-ikon="ayar" data-boyut="17"></button>
+    <div class="pencere-dugme" role="group" aria-label="Pencere">
+      <button class="pd kucult" data-islem="kucult" title="Küçült" aria-label="Küçült"></button>
+      <button class="pd buyut" data-islem="buyut" title="Büyüt" aria-label="Büyüt"></button>
+      <button class="pd kapat" data-islem="kapat" title="Kapat" aria-label="Kapat"></button>
+    </div>
+  </header>
+
+  <main class="duzen">
+    <!-- ============ sol menü ============ -->
+    <aside class="nav">
+      <button class="nav-oge aktif" data-gorunum="ana"><span data-ikon="ev" data-boyut="18"></span>Ana Sayfa</button>
+      <button class="nav-oge" data-gorunum="projeler"><span data-ikon="projeler" data-boyut="18"></span>Projeler</button>
+      <button class="nav-oge" data-gorunum="dosyalar"><span data-ikon="dosyalar" data-boyut="18"></span>Dosyalar</button>
+      <button class="nav-oge" data-gorunum="ciktilar"><span data-ikon="paket" data-boyut="18"></span>Çıktılar<span class="rozet" id="ciktiSayi"></span></button>
+      <button class="nav-oge" data-gorunum="komutlar"><span data-ikon="komut" data-boyut="18"></span>Komutlar<span class="rozet" id="komutSayi"></span></button>
+      <button class="nav-oge" data-gorunum="ayarlar"><span data-ikon="ayar" data-boyut="18"></span>Ayarlar</button>
+
+      <div class="nav-ayrac"></div>
+      <div class="nav-baslik">Son projeler</div>
+      <div class="son-liste" id="sonProjeler"></div>
+
+      <div class="bosluk"></div>
+      <div class="sistem" id="sistem">
+        <span class="sistem-ikon" data-ikon="islemci" data-boyut="15"></span>
+        <span class="sistem-ad">İşlemci</span>
+        <span class="sistem-deger"><b id="sCpu">–</b></span>
+        <span class="sistem-cubuk"><i id="sCpuCubuk"></i></span>
+        <span class="sistem-ikon gpu" data-ikon="ekranKarti" data-boyut="15"></span>
+        <span class="sistem-ad gpu">Ekran kartı</span>
+        <span class="sistem-deger gpu"><small id="sGpuGuc"></small><b id="sGpu">–</b></span>
+        <span class="sistem-cubuk gpu"><i id="sGpuCubuk"></i></span>
+        <span class="sistem-ayrac"></span>
+        <span class="sistem-ikon" data-ikon="bellek" data-boyut="15"></span>
+        <span class="sistem-ad">Claude Code</span>
+        <span class="sistem-deger"><small>Kullanılan RAM</small><b id="sClaudeRam">–</b></span>
+        <span class="sistem-alt" id="sClaudeAlt"></span>
+      </div>
+      <div class="yenileme" id="yenileme" role="button" tabindex="0">
+        <span class="yenileme-ikon" data-ikon="saat" data-boyut="16"></span>
+        <span class="yenileme-yazi">
+          <span class="yenileme-baslik">Üyelik yenileme</span>
+          <span class="yenileme-tarih" id="yenilemeTarih"></span>
+        </span>
+        <span class="yenileme-gun"><b id="yenilemeGun">–</b><small>gün</small></span>
+        <span class="yenileme-cubuk"><i id="yenilemeCubuk"></i></span>
+        <input type="date" id="yenilemeSec" tabindex="-1">
+      </div>
+      <button class="hesap" id="hesap">
+        <span class="avatar" id="avatar">?</span>
+        <span class="hesap-yazi">
+          <span class="hesap-ad" id="hesapAd">Hesap</span>
+          <span class="hesap-durum"><span class="nokta" id="hesapNokta"></span><span id="hesapDurum">Kontrol ediliyor…</span></span>
+        </span>
+        <span data-ikon="nokta3"></span>
+      </button>
+    </aside>
+
+    <!-- ============ orta panel ============ -->
+    <section class="orta">
+      <!-- Ana Sayfa -->
+      <div class="gorunum aktif" id="g-ana">
+        <button class="kart kahraman secili" id="kCode" title="Terminali göster">
+          <span class="buyuk-logo" aria-hidden="true"></span>
+          <div>
+            <div class="kahraman-baslik">Claude Code</div>
+            <div class="kahraman-alt">Kodunu yaz, Claude halletsin.</div>
+          </div>
+        </button>
+        <button class="kart kahraman" id="kWeb" title="claude.ai'yi panelin içinde aç">
+          <span class="buyuk-logo web-logo" aria-hidden="true" data-ikon="kure" data-boyut="22"></span>
+          <div>
+            <div class="kahraman-baslik">Claude Web</div>
+            <div class="kahraman-alt">claude.ai, tarayıcı açmadan burada.</div>
+          </div>
+        </button>
+
+        <div class="kart">
+          <div class="kart-ust">
+            <span class="kart-baslik"><span data-ikon="kivilcim"></span>Model</span>
+            <span class="kart-sag">
+              <span class="kart-deger" id="modelAdi">Varsayılan</span>
+              <button class="ikon-btn kucuk" id="modelYenile" title="Modelleri yenile" data-ikon="yenile"></button>
+            </span>
+          </div>
+          <div class="model-liste" id="modeller"></div>
+        </div>
+
+        <div class="dugme-satir">
+          <button class="btn birincil" id="btnTemizle"><span data-ikon="sil"></span>Temizle</button>
+          <button class="btn" id="btnYeniSohbet"><span data-ikon="sohbet"></span>Yeni sohbet</button>
+          <button class="btn kare" id="btnDaha" title="Diğer"><span data-ikon="nokta3"></span></button>
+        </div>
+
+        <div class="bolum-baslik"><span data-ikon="kivilcim"></span>Hızlı işlemler</div>
+        <div class="hizli-liste">
+          <button class="hizli-oge" id="hProjeAc"><span data-ikon="klasorAc" data-boyut="18"></span>Proje aç</button>
+          <button class="hizli-oge" id="hYeniProje"><span data-ikon="klasorArti" data-boyut="18"></span>Yeni proje oluştur</button>
+          <button class="hizli-oge" id="hDosyaEkle"><span data-ikon="atac" data-boyut="18"></span>Dosya ekle</button>
+          <button class="hizli-oge" id="hGezgin"><span data-ikon="klasor" data-boyut="18"></span>Klasörü Gezgin'de aç</button>
+        </div>
+
+        <div class="kart ipucu-kart">
+          <span class="ipucu-ikon" data-ikon="ipucu" data-boyut="18"></span>
+          <div>
+            <div class="ipucu-baslik">İpucu</div>
+            <div class="ipucu-yazi" id="ipucu"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Projeler -->
+      <div class="gorunum" id="g-projeler">
+        <div class="gorunum-ust">
+          <div>
+            <div class="gorunum-baslik">Projeler</div>
+            <div class="gorunum-alt" id="kokYazi">Projeler klasörünü seç</div>
+          </div>
+          <button class="ikon-btn" id="kokDegistir" title="Projeler klasörünü değiştir" data-ikon="ayar"></button>
+        </div>
+        <div class="gezgin" id="projeGezgin"></div>
+      </div>
+
+      <!-- Dosyalar -->
+      <div class="gorunum" id="g-dosyalar">
+        <div class="gorunum-ust">
+          <div>
+            <div class="gorunum-baslik">Dosyalar</div>
+            <div class="gorunum-alt">Tıkla: mesaja ekle · Sürükle: mesaj kutusuna bırak</div>
+          </div>
+          <button class="ikon-btn" id="dosyaYenile" title="Yenile" data-ikon="yenile"></button>
+        </div>
+        <div class="gezgin" id="dosyaGezgin"></div>
+      </div>
+
+      <!-- Çıktılar -->
+      <div class="gorunum" id="g-ciktilar">
+        <div class="gorunum-ust">
+          <div>
+            <div class="gorunum-baslik">Çıktılar</div>
+            <div class="gorunum-alt">apk, exe, kurulum ve pdf dosyaları · tıkla: klasörünü aç</div>
+          </div>
+          <button class="ikon-btn" id="ciktiYenile" title="Yeniden tara" data-ikon="yenile"></button>
+        </div>
+        <div class="segment tam" id="ciktiFiltre">
+          <button data-f="" class="secili">Tümü</button><button data-f="kurulum">Kurulum</button><button data-f="APK">APK</button><button data-f="EXE">EXE</button><button data-f="PDF">PDF</button>
+        </div>
+        <div class="liste" id="ciktiListe"><div class="bos">Taranıyor…</div></div>
+      </div>
+
+      <!-- Komutlar -->
+      <div class="gorunum" id="g-komutlar">
+        <div class="gorunum-ust">
+          <div>
+            <div class="gorunum-baslik">Komutlar</div>
+            <div class="gorunum-alt">Tıkla: terminale yaz ve gönder</div>
+          </div>
+        </div>
+        <div class="hizli-cipler" id="hizli"></div>
+        <label class="ara">
+          <span data-ikon="ara"></span>
+          <input id="ara" type="text" placeholder="Komut ara…" autocomplete="off" spellcheck="false">
+          <kbd>Ctrl ⇧ F</kbd>
+        </label>
+        <div class="liste" id="liste"><div class="bos">Komutlar yükleniyor…</div></div>
+      </div>
+
+      <!-- Ayarlar -->
+      <div class="gorunum" id="g-ayarlar">
+        <div class="gorunum-ust">
+          <div>
+            <div class="gorunum-baslik">Ayarlar</div>
+            <div class="gorunum-alt">Panelin görünümü ve varsayılanları</div>
+          </div>
+        </div>
+        <div class="ayar-liste">
+          <div class="ayar">
+            <div><b>Tema</b><small>Panelin renkleri</small></div>
+            <div class="segment" id="temaSegment">
+              <button data-t="koyu">Koyu</button><button data-t="acik">Açık</button><button data-t="sistem">Sistem</button>
+            </div>
+          </div>
+          <div class="ayar">
+            <div><b>Dil</b><small>Panelin arayüz dili</small></div>
+            <div class="segment" id="dilSegment">
+              <button data-d="tr">Türkçe</button><button data-d="en">English</button><button data-d="de">Deutsch</button>
+            </div>
+          </div>
+          <div class="ayar">
+            <div><b>Terminal yazı boyutu</b><small>Ctrl+Shift+ artı / eksi</small></div>
+            <div class="sayac">
+              <button class="ikon-btn kucuk" id="yaziKucult" data-ikon="eksi"></button>
+              <span id="yaziBoyu">14</span>
+              <button class="ikon-btn kucuk" id="yaziBuyut" data-ikon="arti"></button>
+            </div>
+          </div>
+          <div class="ayar dikey">
+            <div><b>Projeler klasörü</b><small>Yeni projeler burada oluşturulur</small></div>
+            <div class="yol-satir">
+              <span class="yol" id="ayarKok">Seçilmedi</span>
+              <button class="btn kucuk" id="ayarKokSec">Değiştir</button>
+            </div>
+          </div>
+          <div class="ayar">
+            <div><b>Gizli dosyalar</b><small>Nokta ile başlayanlar (.git, .claude…)</small></div>
+            <button class="anahtar" id="gizliAnahtar"><span></span></button>
+          </div>
+          <div class="ayar">
+            <div><b>Bildirimler</b><small>Claude işini bitirince, onay bekleyince ya da apk/kurulum hazır olunca Windows bildirimi</small></div>
+            <button class="anahtar" id="bildirimAnahtar"><span></span></button>
+          </div>
+          <div class="ayar">
+            <div><b>Claude Code teması</b><small>Terminalin içindeki renkler</small></div>
+            <button class="btn kucuk" id="claudeTema">/theme</button>
+          </div>
+
+          <div class="ayar-grup">Güvenlik</div>
+          <div class="ayar dikey">
+            <div><b>Web oturumlarını temizle</b><small>Çıkış yapar; çerezleri, kayıtlı verileri ve önbelleği siler. Onay için iki kez tıkla.</small></div>
+            <div class="temizle-satir" id="webTemizle">
+              <button class="btn kucuk" data-s="claude">Claude</button><button class="btn kucuk" data-s="gpt">ChatGPT</button><button class="btn kucuk" data-s="gemini">Gemini</button>
+            </div>
+          </div>
+
+          <div class="ayar-grup" lang="en">ChatGPT · Gemini</div>
+          <div class="ayar dikey">
+            <div><b>Resim klasörü</b><small>Web'den indirilen resimler buraya, ChatGPT ve Gemini alt klasörlerine kaydedilir</small></div>
+            <div class="yol-satir">
+              <span class="yol" id="ayarResim">…</span>
+              <button class="btn kucuk" id="ayarResimSec">Değiştir</button>
+              <button class="btn kucuk" id="ayarResimSifirla" title="Resimler\AI Assistant">Varsayılan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ terminal ============ -->
+    <section class="sag" id="sag">
+      <div class="web-kart" id="webKart">
+        <div class="sekme-cubugu">
+          <button class="ikon-btn kucuk" id="webGeri" title="Geri" data-ikon="geri"></button>
+          <button class="ikon-btn kucuk" id="webIleri" title="İleri" data-ikon="ok"></button>
+          <button class="ikon-btn kucuk" id="webYenile" title="Yenile (F5)" data-ikon="yenile"></button>
+          <button class="ikon-btn kucuk" id="webEv" title="Yeni sohbet" data-ikon="ev"></button>
+          <span class="web-adres" id="webAdres">claude.ai</span>
+          <span class="sohbet-token" id="webToken" hidden></span>
+          <div class="bosluk"></div>
+          <button class="ikon-btn kucuk" id="webTarayici" title="Varsayılan tarayıcıda aç" data-ikon="cikis"></button>
+          <button class="ikon-btn kucuk" id="webKapat" title="Claude Code'a dön" data-ikon="kapat"></button>
+        </div>
+        <div class="web-govde" id="webGovde"></div>
+      </div>
+      <div class="terminal-kart">
+        <div class="sekme-cubugu">
+          <div class="sekmeler" id="sekmeler"></div>
+          <button class="ikon-btn kucuk" id="yeniSekme" title="Yeni sekme (Ctrl+Shift+T)" data-ikon="arti"></button>
+          <div class="bosluk"></div>
+          <button class="ikon-btn kucuk" id="terminalTemizle" title="Ekranı temizle" data-ikon="sil"></button>
+          <button class="ikon-btn kucuk" id="klasorAc" title="Klasörü Dosya Gezgini'nde aç" data-ikon="klasorAc"></button>
+        </div>
+
+        <div class="terminaller" id="terminaller">
+          <!-- Hiç oturum yokken -->
+          <div class="karsilama" id="karsilama">
+            <span class="karsilama-logo" aria-hidden="true"></span>
+            <h1>Nereden başlayalım?</h1>
+            <p>Bir proje klasörü seç ya da yeni bir proje oluştur; Claude o klasörde çalışır.</p>
+            <div class="karsilama-kartlar">
+              <button class="buyuk-kart" id="kProjeAc">
+                <span class="bk-ikon" data-ikon="klasorAc" data-boyut="24"></span>
+                <b>Proje aç</b>
+                <small>Projeler klasöründen seç</small>
+              </button>
+              <button class="buyuk-kart" id="kYeniProje">
+                <span class="bk-ikon" data-ikon="klasorArti" data-boyut="24"></span>
+                <b>Yeni proje</b>
+                <small>Klasör oluştur ve başlat</small>
+              </button>
+              <button class="buyuk-kart" id="kBaskaKlasor">
+                <span class="bk-ikon" data-ikon="klasor" data-boyut="24"></span>
+                <b>Başka klasör</b>
+                <small>Bilgisayardan herhangi bir yer</small>
+              </button>
+            </div>
+            <div class="karsilama-son" id="karsilamaSon"></div>
+          </div>
+          <div class="birak" id="birak"><span data-ikon="atac" data-boyut="28"></span>Dosyaları buraya bırak</div>
+        </div>
+
+        <div class="yazma">
+          <div class="ekler" id="ekler"></div>
+          <div class="yazma-kutu">
+            <button class="ikon-btn" id="ekleBtn" title="Dosya ekle" data-ikon="arti" data-boyut="18"></button>
+            <textarea id="mesaj" rows="1" placeholder="Önce bir proje açıp Claude'u başlat" spellcheck="false" disabled></textarea>
+            <button class="gonder" id="gonderBtn" title="Gönder (Enter)" data-ikon="gonder" data-boyut="18" disabled></button>
+          </div>
+          <div class="yazma-ipucu">Enter gönder · Shift+Enter alt satır · Ctrl+A tümünü seç · Sağ tık yapıştır · Dosya/resim sürükle veya yapıştır</div>
+        </div>
+
+        <div class="durum">
+          <span class="durum-nokta" id="durumNokta"></span>
+          <span id="durumYazi">Oturum yok</span>
+          <span class="durum-yol" id="durumYol"></span>
+          <span class="bosluk"></span>
+          <span class="sohbet-token" id="durumToken" hidden></span>
+          <span id="durumModel"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ChatGPT / Gemini: tüm genişlik ============ -->
+    <section class="ai-alan" id="aiAlan">
+      <!-- Projeler: tıklanan klasörde Codex / Gemini CLI başlar -->
+      <aside class="ai-projeler">
+        <div class="aip-ust">
+          <div>
+            <div class="gorunum-baslik">Projeler</div>
+            <div class="gorunum-alt" id="aipKok">Projeler klasörü</div>
+          </div>
+          <button class="ikon-btn kucuk" id="aipSec" title="Başka klasör seç" data-ikon="klasorAc"></button>
+        </div>
+        <label class="ara">
+          <span data-ikon="ara"></span>
+          <input id="aipAra" type="text" placeholder="Proje ara…" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="aip-liste" id="aipListe"></div>
+      </aside>
+      <div class="ai-kart">
+        <div class="sekme-cubugu ai-cubuk">
+          <div class="ai-sekmeler">
+            <button class="ai-sekme secili" data-ai="cli"><span data-ikon="terminal" data-boyut="15"></span><span id="aiCliAd">Codex</span></button>
+            <button class="ai-sekme" data-ai="web"><span data-ikon="kure" data-boyut="15"></span><span id="aiWebAd">ChatGPT Web</span></button>
+          </div>
+          <span class="ai-arac" id="aiWebArac">
+            <button class="ikon-btn kucuk" id="aiGeri" title="Geri" data-ikon="geri"></button>
+            <button class="ikon-btn kucuk" id="aiIleri" title="İleri" data-ikon="ok"></button>
+            <button class="ikon-btn kucuk" id="aiYenile" title="Yenile" data-ikon="yenile"></button>
+            <button class="ikon-btn kucuk" id="aiEv" title="Yeni sohbet" data-ikon="ev"></button>
+            <span class="web-adres" id="aiAdres"></span>
+          </span>
+          <span class="ai-arac" id="aiCliArac">
+            <span class="web-adres" id="aiCliYol"></span>
+            <button class="ikon-btn kucuk" id="aiCliKlasor" title="Başka klasörde başlat" data-ikon="klasorAc"></button>
+            <button class="ikon-btn kucuk" id="aiCliYeniden" title="Yeniden başlat" data-ikon="yenile"></button>
+          </span>
+          <div class="bosluk"></div>
+          <button class="resim-btn" id="resimBtn" title="İndirilen resimler"><span data-ikon="resim" data-boyut="16"></span><span>Resimler</span><span class="rozet" id="resimSayi" hidden></span></button>
+          <button class="ikon-btn kucuk" id="aiTarayici" title="Varsayılan tarayıcıda aç" data-ikon="cikis"></button>
+        </div>
+        <div class="ai-govde" id="aiGovde"></div>
+      </div>
+    </section>
+
+    <div class="ayirici" id="ayiriciNav" title="Sürükle: genişliği ayarla · Çift tık: varsayılan"></div>
+    <div class="ayirici" id="ayiriciOrta" title="Sürükle: genişliği ayarla · Çift tık: varsayılan"></div>
+    <button class="orta-dugme" id="ortaDugme" title="Model ve hızlı işlemler panelini gizle"></button>
+  </main>
+
+  <div class="acilir" id="acilir" hidden></div>
+
+  <script src="../node_modules/@xterm/xterm/lib/xterm.js"></script>
+  <script src="../node_modules/@xterm/addon-fit/lib/addon-fit.js"></script>
+  <script src="../node_modules/@xterm/addon-web-links/lib/addon-web-links.js"></script>
+  <script src="dil.js"></script>
+  <script src="ikonlar.js"></script>
+  <script src="yol.js"></script>
+  <script src="uygulama.js"></script>
+  <script src="saglayici.js"></script>
+  <script src="gereksinim.js"></script>
+</body>
+</html>

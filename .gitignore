@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.yedek*
+*.log
+builder-debug.yml
+.claude/
+gizli/
+.env*
+*.pfx
+*.p12
+*.pem
+*.key
