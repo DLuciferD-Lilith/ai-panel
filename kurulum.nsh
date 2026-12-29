@@ -18,9 +18,81 @@
 
 ; C dışında sabit disk varsa panel C'ye kurulmaz: veriler (hafıza, geçmiş, girişler) kurulum klasörünün yanında durur
 ; ve C formatlanınca kaybolmamalı. Tek diskli bilgisayarda C serbesttir.
-!macro customWelcomePage
-  !define MUI_PAGE_CUSTOMFUNCTION_SHOW konumGoster
+; Panel zaten kuruluysa kurulu olduğu klasör seçili gelir. Klasör sayfası bu yüzden şablondan değil buradan eklenir
+; (package.json: allowToChangeInstallationDirectory false): şablonda sayfaya özel işlev, önceki "kimin için" sayfasına takılıyor.
+!macro customPageAfterChangeDir
+  !define allowToChangeInstallationDirectory   ; şablonun geri kalanı (kısayolların korunması) için
+  !include StrContains.nsh
+  !define MUI_PAGE_CUSTOMFUNCTION_PRE dizinOnce
   !define MUI_DIRECTORYPAGE_TEXT_TOP "$(konumMetni)"
+  !insertmacro MUI_PAGE_DIRECTORY
+  !define MUI_PAGE_CUSTOMFUNCTION_PRE dizinSonra
+!macroend
+
+!ifndef BUILD_UNINSTALLER
+  Var makineYer       ; tüm kullanıcılar için kurulu panelin klasörü
+  Var makineAnahtar   ; o kurulum başka kimlikle kayıtlıysa (GitHub sürümü / eski kimlik) kayıt adı
+  Var kisiYer         ; yalnızca bu kullanıcı için kurulu panel
+  Var kisiAnahtar
+!endif
+
+; Kurulu panel yalnızca bir türdeyse "kimin için" sorulmaz: aynı tür seçilir. Tüm kullanıcılar kurulumunun klasörüne
+; ancak yönetici yazabilir.
+!macro customInstallMode
+  !ifndef BUILD_UNINSTALLER
+    ${IfNot} ${isForAllUsers}
+    ${AndIfNot} ${isForCurrentUser}
+      Call kuruluBul
+      ${If} $makineYer != ""
+      ${AndIf} $kisiYer == ""
+        StrCpy $isForceMachineInstall "1"
+      ${ElseIf} $kisiYer != ""
+      ${AndIf} $makineYer == ""
+        StrCpy $isForceCurrentInstall "1"
+      ${EndIf}
+    ${EndIf}
+  !endif
+!macroend
+
+; Kendi kaydı, yoksa adı "AI Panel" ile başlayan ve programı yerinde duran başka bir kayıt
+!macro kuruluAra kok yer anahtar
+  StrCpy ${yer} ""
+  StrCpy ${anahtar} ""
+  ReadRegStr $R0 ${kok} "${INSTALL_REGISTRY_KEY}" InstallLocation
+  ${If} $R0 != ""
+  ${AndIf} ${FileExists} "$R0\${APP_EXECUTABLE_FILENAME}"
+    StrCpy ${yer} $R0
+  ${Else}
+    StrCpy $R1 0
+    ${Do}
+      EnumRegKey $R2 ${kok} "Software\Microsoft\Windows\CurrentVersion\Uninstall" $R1
+      ${If} $R2 == ""
+        ${Break}
+      ${EndIf}
+      IntOp $R1 $R1 + 1
+      ReadRegStr $R3 ${kok} "Software\Microsoft\Windows\CurrentVersion\Uninstall\$R2" DisplayName
+      StrCpy $R3 $R3 8
+      ${If} $R3 == "AI Panel"
+        ReadRegStr $R0 ${kok} "Software\$R2" InstallLocation
+        ${If} $R0 != ""
+        ${AndIf} ${FileExists} "$R0\${APP_EXECUTABLE_FILENAME}"
+        ${AndIf} ${FileExists} "$R0\resources\app.asar"
+          StrCpy ${yer} $R0
+          StrCpy ${anahtar} $R2
+          ${Break}
+        ${EndIf}
+      ${EndIf}
+    ${Loop}
+  ${EndIf}
+!macroend
+
+; Başka kimlikle kayıtlı panelin üzerine kuruldu: eski kaydı silinir, Denetim Masası'nda iki AI Panel görünmesin
+!macro eskiKaydiSil kok yer anahtar
+  ${If} ${anahtar} != ""
+  ${AndIf} ${yer} == $INSTDIR
+    DeleteRegKey ${kok} "Software\Microsoft\Windows\CurrentVersion\Uninstall\${anahtar}"
+    DeleteRegKey ${kok} "Software\${anahtar}"
+  ${EndIf}
 !macroend
 
 !macro customHeader
@@ -67,9 +139,45 @@
       Pop $0
     FunctionEnd
 
-    Function konumGoster
+    Function kuruluBul
+      Push $R0
+      Push $R1
+      Push $R2
+      Push $R3
+      !insertmacro kuruluAra HKLM $makineYer $makineAnahtar
+      !insertmacro kuruluAra HKCU $kisiYer $kisiAnahtar
+      Pop $R3
+      Pop $R2
+      Pop $R1
+      Pop $R0
+    FunctionEnd
+
+    Function dizinOnce
+      ${If} ${isUpdated}
+        Abort
+      ${EndIf}
+      Push $R0
+      !insertmacro GetDParameter $R0
+      ${If} $R0 == ""   ; /D ile klasör verilmişse ona dokunulmaz
+        Call kuruluBul
+        ${If} $installMode == "all"
+        ${AndIf} $makineYer != ""
+          StrCpy $INSTDIR $makineYer
+        ${ElseIf} $installMode != "all"
+        ${AndIf} $kisiYer != ""
+          StrCpy $INSTDIR $kisiYer
+        ${EndIf}
+      ${EndIf}
+      Pop $R0
       Call cDisinaAl
-      SendMessage $mui.DirectoryPage.Directory ${WM_SETTEXT} 0 "STR:$INSTDIR"
+    FunctionEnd
+
+    ; Seçilen klasörün adında program adı yoksa alt klasör eklenir (şablondaki instFilesPre)
+    Function dizinSonra
+      ${StrContains} $0 "${APP_FILENAME}" $INSTDIR
+      ${If} $0 == ""
+        StrCpy $INSTDIR "$INSTDIR\${APP_FILENAME}"
+      ${EndIf}
     FunctionEnd
 
     ; "Yükle" düğmesi C seçiliyken kapalı kalır
@@ -158,6 +266,11 @@
 !macroend
 
 !macro customInstall
+  ${If} $installMode == "all"
+    !insertmacro eskiKaydiSil HKLM $makineYer $makineAnahtar
+  ${Else}
+    !insertmacro eskiKaydiSil HKCU $kisiYer $kisiAnahtar
+  ${EndIf}
   StrCpy $0 "tr"
   StrCmp $LANGUAGE 1033 0 +2
     StrCpy $0 "en"
