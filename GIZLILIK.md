@@ -24,7 +24,7 @@ Son güncelleme: 29.12.2026 (sürüm 1.2.4)
 - macOS'ta: `~/Library/Application Support/Claude Panel`.
 - İndirilen resimler, Ayarlar'da seçili resim klasöründe durur.
 
-**Taşıma:** Panel C: dışındaki bir diske kurulduysa ilk açılışta `.claude`, `.codex` ve `.gemini` klasörlerini `AI Panel Verileri` içine taşır. Eski yerde bir bağlantı kalır, böylece bu araçlar panel dışındaki terminallerde de aynı veriyi kullanır.
+**Taşıma yok:** Panel hiçbir klasörü taşımaz. Claude Code, Codex ve Gemini verilerini kendi bildikleri yerde tutmaya devam eder.
 
 ## İnternet bağlantıları
 

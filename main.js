@@ -60,7 +60,7 @@ konum.durum.gunluk = (...a) => hataYaz('veri yeri:', ...a);
 let konumHatasi = null;
 if (!MAC && app.isPackaged) {
   try {
-    const v = konum.erken({ exe: process.execPath, appData: app.getPath('appData') });
+    const v = konum.erken({ exe: process.execPath });
     if (v) app.setPath('userData', v);
   } catch (e) { konumHatasi = e; }
 }
@@ -1669,87 +1669,13 @@ app.on('second-instance', (_e, argv) => {
   const k = argKlasoru(argv);
   if (k) win.webContents.send('klasorGeldi', k);
 });
-// ---------------------------------------------------------------- verilerin taşınması (ilk açılış ve format sonrası)
-const TASIMA = {
-  tr: { baslik: 'Veriler taşınıyor', tasi: 'Hafıza, geçmiş ve ayarlar C sürücüsünden uygulamanın yanına taşınıyor. Pencereyi kapatma.',
-    acik: 'Claude Code başka bir pencerede açık', acikAlt: 'Verilerin taşınması için açık Claude pencerelerini kapat, sonra Tekrar dene.',
-    tekrar: 'Tekrar dene', sonra: 'Sonra taşı', hata: 'Taşıma yapılamadı', hataAlt: 'Hiçbir veri silinmedi. Panel şimdilik eski yeri kullanacak.', devam: 'Devam et',
-    eski: 'Eski verilerin bulundu', eskiAlt: 'Önceki Windows kurulumundan kalan hafıza, geçmiş ve ayarlar: ', kullan: 'Bunları kullan', temiz: 'Temiz başla' },
-  en: { baslik: 'Moving your data', tasi: 'Memory, history and settings are moving from drive C to the app\'s location. Keep this window open.',
-    acik: 'Claude Code is open in another window', acikAlt: 'Close the open Claude windows so the data can be moved, then try again.',
-    tekrar: 'Try again', sonra: 'Move later', hata: 'Could not move the data', hataAlt: 'Nothing was deleted. The panel will use the old location for now.', devam: 'Continue',
-    eski: 'Your previous data was found', eskiAlt: 'Memory, history and settings from the previous Windows installation: ', kullan: 'Use it', temiz: 'Start fresh' },
-  de: { baslik: 'Daten werden verschoben', tasi: 'Gedächtnis, Verlauf und Einstellungen werden von Laufwerk C neben die App verschoben. Fenster nicht schließen.',
-    acik: 'Claude Code ist in einem anderen Fenster geöffnet', acikAlt: 'Schließe die offenen Claude-Fenster und versuche es dann erneut.',
-    tekrar: 'Erneut versuchen', sonra: 'Später verschieben', hata: 'Verschieben fehlgeschlagen', hataAlt: 'Es wurde nichts gelöscht. Das Panel nutzt vorerst den alten Ort.', devam: 'Weiter',
-    eski: 'Frühere Daten gefunden', eskiAlt: 'Gedächtnis, Verlauf und Einstellungen der vorherigen Windows-Installation: ', kullan: 'Verwenden', temiz: 'Neu beginnen' },
-};
-function tasimaPenceresi() {
-  const dil = ayarOku().dil || app.getLocale().slice(0, 2);
-  const t = TASIMA[dil] || TASIMA.en;
-  const koyu = (ayarOku().tema || 'koyu') !== 'acik';
-  const w = new BrowserWindow({ width: 520, height: 250, frame: false, resizable: false, maximizable: false, show: false, icon: SIMGE, center: true,
-    backgroundColor: koyu ? '#121110' : '#f3efea', webPreferences: { partition: 'tasima', sandbox: true, contextIsolation: true, nodeIntegration: false } });
-  let sec = null, bitti = false;
-  w.on('close', (e) => { if (!bitti) e.preventDefault(); });
-  w.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
-  w.webContents.on('will-navigate', (e, url) => { e.preventDefault(); const r = /^panel:([01])/.exec(url); if (r && sec) { const f = sec; sec = null; f(r[1] === '1'); } });
-  const kacis = (x) => String(x).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-  const goster = async (baslik, alt, dugmeler) => {
-    const html = `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><style>
-body{margin:0;height:100vh;box-sizing:border-box;padding:34px 36px;font:14px/1.5 'Segoe UI',sans-serif;background:${koyu ? '#121110' : '#f3efea'};color:${koyu ? '#e9e2dc' : '#2b2520'};display:flex;flex-direction:column;-webkit-app-region:drag;user-select:none}
-h1{font-size:19px;font-weight:600;margin:0 0 8px}p{margin:0;opacity:.75;overflow-wrap:anywhere}.a{margin-top:auto;display:flex;gap:10px;justify-content:flex-end}
-a{-webkit-app-region:no-drag;text-decoration:none;color:inherit;padding:9px 18px;border-radius:10px;border:1px solid #8886}a.b{background:#d97757;border-color:#d97757;color:#fff}</style>
-<h1>${kacis(baslik)}</h1><p>${kacis(alt)}</p>${dugmeler ? `<div class="a"><a href="panel:0" draggable="false">${kacis(dugmeler[0])}</a>${dugmeler[1] ? `<a class="b" href="panel:1" draggable="false">${kacis(dugmeler[1])}</a>` : ''}</div>` : ''}`;
-    await w.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(html));
-    w.show();
-  };
-  return { t, goster, sor: async (b, a, dg) => { const c = new Promise((r) => { sec = r; }); await goster(b, a, dg); return c; },
-    ilerle: (i, n) => { if (!w.isDestroyed()) w.setProgressBar(n ? i / n : 2); }, kapat: () => { bitti = true; w.destroy(); } };
-}
-// true: uygulama yeniden başlıyor, pencere açılmaz
-async function verileriHazirla() {
-  if (konum.durum.sahipsiz) {
-    const p = tasimaPenceresi();
-    try {
-      if (await p.sor(p.t.eski, p.t.eskiAlt + konum.durum.sahipsiz.ad, [p.t.temiz, p.t.kullan])) await konum.sahiplen();
-      else konum.sahiplenme();
-      p.kapat();
-      app.relaunch();
-      app.exit(0);
-      return true;
-    } catch (e) {
-      hataYaz('eski veri:', e);
-      await p.sor(p.t.hata, p.t.hataAlt, [p.t.devam]);
-      p.kapat();
-      return false;
-    }
-  }
-  if (!konum.kok) return false;
-  if (!konum.hazirMi()) {
-    let p = null;
-    try {
-      if (konum.tasinacakVar()) {
-        p = tasimaPenceresi();
-        while (await konum.calisiyor()) {
-          if (!(await p.sor(p.t.acik, p.t.acikAlt, [p.t.sonra, p.t.tekrar]))) { p.kapat(); return false; }
-        }
-        await p.goster(p.t.baslik, p.t.tasi);
-      }
-      await konum.tasi(p ? p.ilerle : undefined);
-      if (p) p.kapat();
-    } catch (e) {
-      hataYaz('veri taşıma:', e);
-      if (p) { await p.sor(p.t.hata, p.t.hataAlt, [p.t.devam]); p.kapat(); }
-    }
-  }
+function verileriHazirla() {
   if (konum.claude) { ANA_KLASOR = konum.claude; konum.ortamDegiskeni(); }
-  return false;
 }
 
 app.whenReady().then(async () => {
   if (!tekOrnek) return;
-  if (await verileriHazirla()) return;
+  verileriHazirla();
   // macOS'ta menü çubuğu her zaman vardır: Cmd+C/V/X/A/Z, Cmd+Q, Cmd+H, Cmd+M ancak bu menüyle çalışır.
   Menu.setApplicationMenu(MAC ? Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }, { role: 'windowMenu' }]) : null);
   // Arayüz hiçbir tarayıcı izni (kamera, mikrofon, konum, bildirim…) alamaz
@@ -1764,4 +1690,4 @@ app.whenReady().then(async () => {
   pencere();
 });
 app.on('before-quit', hepsiniKapat);
-app.on('window-all-closed', () => { if (!win) return; hepsiniKapat(); app.quit(); });   // win yoksa: taşıma penceresi kapandı, asıl pencere açılacak
+app.on('window-all-closed', () => { hepsiniKapat(); app.quit(); });

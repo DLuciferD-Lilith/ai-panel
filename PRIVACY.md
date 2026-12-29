@@ -24,7 +24,7 @@ Last updated: 2026-12-29 (version 1.2.4)
 - macOS: `~/Library/Application Support/Claude Panel`.
 - Downloaded images are kept in the image folder chosen in Settings.
 
-**Moving data:** If the panel is installed on a drive other than C:, it moves the `.claude`, `.codex` and `.gemini` folders into `AI Panel Verileri` on first start. A link remains in the old location, so these tools use the same data in terminals outside the panel.
+**No moving:** The panel does not move any folder. Claude Code, Codex and Gemini keep their data where they normally keep it.
 
 ## Internet connections
 
