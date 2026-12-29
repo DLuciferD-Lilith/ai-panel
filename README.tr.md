@@ -1,71 +1,71 @@
 # AI Panel
 
-**Claude Code, Codex ve Gemini tek masaüstü uygulamasında.**
+**Claude Code, Codex ve Gemini'yi tek pencerede kullanmanı sağlayan masaüstü uygulaması.**
 
 [English](README.md) · Türkçe
 
-Projeni seç, başlat ve komut ezberlemeden yapay zekâ ajanınla gerçek bir terminalde çalış. Ücretsiz ve kaynak kodu herkese açık; Windows ve macOS için.
+AI Panel, yapay zekâ araçlarını komut ezberlemeden kullanabilmen için hazırlandı. Projeni seçip başlat düğmesine bastığında, seçtiğin araç o projenin klasöründe gerçek bir terminalde açılır. Uygulama Windows ve macOS'ta çalışır, tamamen ücretsizdir ve kaynak kodu herkese açıktır. Satılması yasaktır.
 
-> Resmî olmayan bir projedir. Anthropic, OpenAI ve Google ile bağlantılı değildir; onlar tarafından desteklenmez.
+> AI Panel bağımsız bir projedir. Anthropic, OpenAI veya Google ile bir bağlantısı yoktur ve bu şirketler tarafından desteklenmez.
 >
-> **Not:** ChatGPT (Codex) ve Gemini bölümleri henüz test edilmedi; beklendiği gibi çalışmayabilir.
+> **Not:** ChatGPT (Codex) ve Gemini bölümleri henüz test edilmedi, bu yüzden beklediğin gibi çalışmayabilir.
 
 ![AI Panel ana ekranı](docs/images/home-dark.jpg)
 
 ## Üç yapay zekâ, tek pencere
 
-Sol üstteki halkalarla Claude, ChatGPT ve Gemini arasında geç (Ctrl+1 / 2 / 3). Her birinin terminal ve web sekmesi var; geçiş yapınca hiçbir şey kapanmaz.
+Claude, ChatGPT ve Gemini arasında sol üstteki halkalara tıklayarak ya da Ctrl+1, Ctrl+2 ve Ctrl+3 kısayollarıyla geçebilirsin. Her birinin ayrı bir terminal sekmesi ve web sekmesi vardır. Birinden diğerine geçtiğinde açık olan işlerin kapanmaz, bıraktığın yerde seni bekler.
 
 | Codex CLI ve ChatGPT | Gemini CLI ve Gemini |
 |---|---|
 | ![Codex ekranı](docs/images/codex.jpg) | ![Gemini ekranı](docs/images/gemini.jpg) |
 
-## Özellikler
+## Neler yapabilirsin?
 
-- **Projeler:** Projeler klasöründe gezin, yeni proje oluştur ya da son projeni tek tıkla aç.
-- **Sekmeler:** Birkaç Claude Code oturumunu yan yana çalıştır.
-- **Tıklanan yollar:** Terminaldeki yola tıkla; klasör, resim ya da PDF açılsın. Diğer dosyalar çalıştırılmaz, yalnızca klasöründe gösterilir.
-- **Dosya ve resim:** Dosyaları sürükleyip bırak ya da panodan resim yapıştır.
-- **Model seçimi:** Liste kurulu Claude Code'dan gelir; onu güncelleyince yeni modeller de görünür.
-- **Kullanım takibi:** Bugünkü token, oturum limiti ve haftalık limit.
-- **Üyelik yenileme:** Panel yenileme tarihini kendisi öğrenemez, tarihi senin belirlemen gerekir: sol alttaki üyelik kartına tıkla ve menüden tarihi seç. Sonrasında kalan günü sayar ve her ay tekrarlar. Üyeliğini iptal ettiysen aynı menüden işaretle.
-- **Birden fazla hesap:** Kendi Claude hesaplarını ekle, çıkış yapmadan geçiş yap.
-- **Bildirimler:** Claude işini bitirince, onay bekleyince ya da yeni bir çıktı oluşunca haber verir.
-- **Görünüm:** Koyu ve açık tema; Türkçe, İngilizce ve Almanca.
+- **Projelerini yönetebilirsin.** Projeler klasöründe gezinebilir, yeni bir proje oluşturabilir ya da son çalıştığın projeyi tek tıkla açabilirsin.
+- **Aynı anda birden fazla oturum açabilirsin.** Claude Code oturumların ayrı sekmelerde yan yana çalışır.
+- **Terminaldeki dosya yollarına tıklayabilirsin.** Klasörler, resimler ve PDF'ler doğrudan açılır. Diğer dosyalar güvenlik için çalıştırılmaz, yalnızca bulundukları klasörde gösterilir.
+- **Dosya ve resim ekleyebilirsin.** Dosyaları pencereye sürükleyip bırakman ya da kopyaladığın bir resmi yapıştırman yeterlidir.
+- **Modeli listeden seçebilirsin.** Liste, bilgisayarında kurulu olan Claude Code'dan alınır. Claude Code'u güncellediğinde yeni modeller de listeye eklenir.
+- **Kullanımını takip edebilirsin.** Bugün harcadığın token miktarını, oturum limitini ve haftalık limitini ekranda görürsün.
+- **Üyeliğinin yenilenmesine kaç gün kaldığını görebilirsin.** Panel bu tarihi kendisi öğrenemediği için bir kez senin girmen gerekir. Sol alttaki üyelik kartına tıklayıp tarihi seçtiğinde panel kalan günleri sayar ve her ay baştan başlar. Üyeliğini iptal ettiysen bunu da aynı menüden belirtebilirsin.
+- **Birden fazla Claude hesabı kullanabilirsin.** Kendi hesaplarını ekledikten sonra çıkış yapmadan aralarında geçiş yapabilirsin.
+- **Bildirim alabilirsin.** Claude işini bitirdiğinde, senden onay beklediğinde ya da yeni bir çıktı oluşturduğunda panel sana haber verir.
+- **Görünümü değiştirebilirsin.** Koyu ve açık tema ile Türkçe, İngilizce ve Almanca dil seçenekleri vardır.
 
-### Bütün komutlar elinin altında
+### Komutları ezberlemene gerek yok
 
-`/` komutları gruplu ve açıklamalı. Tıkla, terminale gönderilsin.
+`/` ile başlayan bütün komutlar, ne işe yaradıklarını anlatan açıklamalarla birlikte gruplanmış olarak listelenir. Kullanmak istediğin komuta tıkladığında komut terminale gönderilir.
 
 <img src="docs/images/commands.jpg" alt="Komut listesi" width="420">
 
-### Çıktılarını bul
+### Çıktıların tek yerde
 
-Projelerindeki APK, EXE, kurulum ve PDF dosyaları tek yerde toplanır.
+Projelerinde oluşan APK, EXE, kurulum ve PDF dosyaları tek bir ekranda toplanır. Böylece bir dosyayı bulmak için klasörleri tek tek dolaşman gerekmez.
 
 ![Çıktılar ekranı, açık tema](docs/images/builds-light.jpg)
 
 ## Kurulum
 
-Son sürümü [Releases](../../releases) sayfasından indir.
+Son sürümü [Releases](../../releases) sayfasından indirebilirsin.
 
-**Gerekenler:** [Claude Code](https://code.claude.com/docs), [Node.js](https://nodejs.org), [Git](https://git-scm.com) ve kullanacağın servislerde kendi hesabın. Bu araçlardan biri eksikse panel kurmayı önerir. Codex CLI ve Gemini CLI isteğe bağlıdır.
+Panelin çalışması için bilgisayarında [Claude Code](https://code.claude.com/docs), [Node.js](https://nodejs.org) ve [Git](https://git-scm.com) bulunmalıdır. Eksik olan varsa panel bunu fark eder ve kurmayı önerir. Codex CLI ve Gemini CLI isteğe bağlıdır. Kullanacağın her hizmet için kendi hesabının olması gerekir.
 
 ### Windows
 
-`AIPanel-Setup-x.y.z.exe` dosyasını çalıştır. Uygulama henüz imzalı olmadığı için "Windows bilgisayarınızı korudu" uyarısı çıkabilir. **Ek bilgi**'ye, sonra **Yine de çalıştır**'a tıkla.
+İndirdiğin `AIPanel-Setup-x.y.z.exe` dosyasını çalıştır. Uygulama henüz dijital olarak imzalanmadığı için Windows "Windows bilgisayarınızı korudu" uyarısını gösterebilir. Bu durumda önce **Ek bilgi**, ardından **Yine de çalıştır** seçeneğine tıkla.
 
-İkinci bir dahili diskin varsa uygulama oraya kurulur. İlk açılışta Claude Code, Codex ve Gemini verilerini (ayarlar, geçmiş ve girişler) C diskinden uygulamanın yanına taşır; böylece format atınca kaybolmaz. **Önce `.claude` klasörünü yedekle.**
+Bilgisayarında ikinci bir dahili disk varsa uygulama o diske kurulur. Panel ilk açılışta Claude Code, Codex ve Gemini'ye ait ayarları, geçmişi ve giriş bilgilerini C diskinden uygulamanın yanına taşır. Böylece Windows'u yeniden kurduğunda bu veriler kaybolmaz. **Kurulumdan önce `.claude` klasörünü yedeklemeni öneririz.**
 
-Kaldırırken verilerinin silinip silinmeyeceği sorulur. Varsayılan yanıt **Hayır**'dır. Uygulama ikinci diskteyse **Evet** demek Claude Code, Codex ve Gemini geçmişini ve girişlerini de kalıcı olarak siler.
+Uygulamayı kaldırırken verilerinin de silinip silinmeyeceği sorulur ve varsayılan yanıt **Hayır**'dır. Uygulama ikinci diskte kuruluysa **Evet** seçeneği Claude Code, Codex ve Gemini geçmişini ve giriş bilgilerini de kalıcı olarak siler.
 
-### macOS (12 ve üstü)
+### macOS (12 ve üzeri)
 
-`.dmg` dosyasını aç, AI Panel'i Applications'a sürükle. macOS engellerse **Sistem Ayarları → Gizlilik ve Güvenlik** bölümünde **Yine de Aç**'a bas. Intel'de denendi, Apple işlemcide henüz denenmedi.
+`.dmg` dosyasını aç ve AI Panel'i Applications klasörüne sürükle. macOS uygulamanın açılmasını engellerse **Sistem Ayarları → Gizlilik ve Güvenlik** bölümüne girip **Yine de Aç** düğmesine bas. Uygulama Intel işlemcili Mac'lerde denendi, Apple işlemcili Mac'lerde ise henüz denenmedi.
 
-### İndirdiğin dosyayı doğrula
+### İndirdiğin dosyayı doğrulama
 
-Her sürümde bir `.sha256` dosyası bulunur. PowerShell'de:
+Her sürümle birlikte bir `.sha256` dosyası yayımlanır. İndirdiğin dosyanın bozulmadığından ve değiştirilmediğinden emin olmak için PowerShell'de aşağıdaki komutu çalıştırıp çıkan değeri bu dosyadaki değerle karşılaştırabilirsin.
 
 ```powershell
 Get-FileHash .\AIPanel-Setup-x.y.z.exe -Algorithm SHA256
@@ -73,29 +73,29 @@ Get-FileHash .\AIPanel-Setup-x.y.z.exe -Algorithm SHA256
 
 ## Gizlilik ve güvenlik
 
-- Panelin sunucusu, istatistik takibi ve reklamı yok. Geliştiriciye hiçbir veri gitmez.
-- Ayarlar ve girişler bilgisayarında kalır. Ayrıntılar: [Gizlilik ve sorumluluk](GIZLILIK.md).
-- Claude Web sekmesinde giriş yaparsan panel, kullanım limitlerini ve açık sohbetin uzunluğunu claude.ai'den bu oturumla okur. Bu resmî bir API değildir, çalışmayı bırakabilir.
-- Claude, ChatGPT ya da Gemini'ye gönderdiklerin o şirketlerin koşullarına tabidir.
-- Kamera ve mikrofon izni hiçbir zaman verilmez.
-- Proje klasöründeki bir program gerçek `claude`, `codex` ya da `gemini` yerine geçemez. Windows'ta panelin terminalinde betik çalıştırmak için `.\betik.bat` yaz.
-- Otomatik güncelleme yoktur. Yeni sürümler için Releases sayfasına bak.
+- Panelin kendine ait bir sunucusu yoktur. Reklam göstermez, kullanımını izlemez ve geliştiriciye hiçbir veri göndermez.
+- Ayarların ve giriş bilgilerin kendi bilgisayarında saklanır. Ayrıntıları [Gizlilik ve Sorumluluk](GIZLILIK.md) sayfasında okuyabilirsin.
+- Claude Web sekmesinde giriş yaparsan panel, kullanım limitlerini ve açık olan sohbetin uzunluğunu bu oturum üzerinden claude.ai'den okur. Bu resmî bir yöntem olmadığı için ileride çalışmayabilir.
+- Claude, ChatGPT ve Gemini'ye yazdıkların ilgili şirketin kullanım koşullarına tabidir.
+- Panel, web sayfalarının kamera ve mikrofon isteklerini her zaman reddeder.
+- Proje klasöründeki bir program, gerçek `claude`, `codex` veya `gemini` komutunun yerine geçemez. Windows'ta panelin terminalinde kendi betiğini çalıştırmak istersen adını `.\betik.bat` biçiminde yazmalısın.
+- Panel kendini otomatik olarak güncellemez. Yeni sürüm çıkıp çıkmadığını Releases sayfasından takip edebilirsin.
 
-Güvenlik açığı bulursan lütfen **Security** sekmesinden gizli olarak bildir. Ayrıntılar: [SECURITY.md](SECURITY.md).
+Bir güvenlik açığı bulursan lütfen herkese açık bir yerde paylaşmak yerine **Security** sekmesinden gizli olarak bildir. Nasıl yapacağın [SECURITY.md](SECURITY.md) dosyasında anlatılıyor.
 
-## Kaynaktan derleme
+## Kaynak koddan derleme
 
 ```
 npm install
 npm start
-npm run dist       # Windows kurulumu
-npm run dist:mac   # macOS .dmg (Mac'te)
+npm run dist       # Windows kurulum dosyasını oluşturur
+npm run dist:mac   # macOS .dmg dosyasını oluşturur (Mac'te çalıştırılmalıdır)
 ```
 
-Arayüz düz JavaScript; Electron, xterm.js ve node-pty kullanır. Kod açıklamaları Türkçedir.
+Arayüz düz JavaScript ile yazıldı. Uygulama Electron, xterm.js ve node-pty kullanır. Koddaki açıklamalar Türkçedir.
 
 ## Lisans
 
-[MIT + Commons Clause](LICENSE). AI Panel'i ücretsiz kullanabilir, değiştirebilir ve paylaşabilirsin; ancak onu ya da temelde ona dayanan bir ürünü veya hizmeti satamazsın. Paylaşırken lisans metnini koru.
+**AI Panel ücretsizdir ve satılması yasaktır.** Uygulamayı ücretsiz olarak kullanabilir, değiştirebilir ve başkalarıyla paylaşabilirsin. Ancak AI Panel'i ya da değerini büyük ölçüde ondan alan bir ürünü veya hizmeti para karşılığında sunamazsın. Paylaşırken lisans metnini de eklemen gerekir. Geçerli metin [LICENSE](LICENSE) dosyasındadır (Commons Clause koşullu MIT Lisansı).
 
-Claude, ChatGPT, Codex, Gemini ve diğer adlar sahiplerine aittir, yalnızca uyumluluğu anlatmak için kullanılır.
+Claude, ChatGPT, Codex, Gemini ve diğer ürün adları sahiplerine aittir. Bu adlar yalnızca uygulamanın hangi araçlarla çalıştığını anlatmak için kullanılmıştır.
