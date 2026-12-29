@@ -4,6 +4,11 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      mac_tag:
+        description: 'Add the macOS files to this existing release (e.g. v1.2.6). Empty: build only.'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -11,12 +16,14 @@ permissions:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: windows-latest
             script: dist
             files: dist/*.exe
-          - os: macos-latest
+          # Intel: Apple silicon runners were not available; the .dmg is universal either way
+          - os: macos-15-intel
             script: dist:mac
             files: dist/*.dmg
     runs-on: ${{ matrix.os }}
@@ -41,8 +48,9 @@ jobs:
             dist/*.sha256
       # A draft release: checked and published by hand
       - uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/')
+        if: startsWith(github.ref, 'refs/tags/') || (inputs.mac_tag != '' && runner.os == 'macOS')
         with:
+          tag_name: ${{ inputs.mac_tag || github.ref_name }}
           draft: true
           files: |
             ${{ matrix.files }}
