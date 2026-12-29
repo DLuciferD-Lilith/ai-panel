@@ -4,7 +4,7 @@
 
 English · [Türkçe](README.tr.md)
 
-AI Panel lets you use AI coding tools without memorizing commands. Pick a project and press start, and the tool you chose opens in a real terminal, right in that project's folder. The app runs on Windows and macOS, it is completely free, and its source code is public. Selling it is not allowed.
+AI Panel lets you use AI coding tools without memorizing commands. Pick a project and press start, and the tool you chose opens in a real terminal, right in that project's folder. The app is completely free, and its source code is public. You can download the Windows version now; the macOS version will be added later. Selling it is not allowed.
 
 > AI Panel is an independent project. It is not affiliated with, endorsed by or sponsored by Anthropic, OpenAI or Google.
 >
@@ -61,7 +61,9 @@ When you uninstall the app, you are asked whether to delete your data as well, a
 
 ### macOS (12 or later)
 
-Open the `.dmg` file and drag AI Panel to the Applications folder. If macOS blocks the app, go to **System Settings → Privacy & Security** and click **Open Anyway**. The app has been tested on Intel Macs, but not yet on Macs with Apple silicon.
+> The macOS version has not been released yet. When it is ready, the `.dmg` file will be added to the Releases page. If you don't want to wait, you can [build the app from source](#build-from-source) on your own Mac.
+
+Once it is available, open the `.dmg` file and drag AI Panel to the Applications folder. If macOS blocks the app, go to **System Settings → Privacy & Security** and click **Open Anyway**. The app has been tested on Intel Macs, but not yet on Macs with Apple silicon.
 
 ### Check your download
 

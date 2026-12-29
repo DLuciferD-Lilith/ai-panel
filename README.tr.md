@@ -4,7 +4,7 @@
 
 [English](README.md) · Türkçe
 
-AI Panel, yapay zekâ araçlarını komut ezberlemeden kullanabilmen için hazırlandı. Projeni seçip başlat düğmesine bastığında, seçtiğin araç o projenin klasöründe gerçek bir terminalde açılır. Uygulama Windows ve macOS'ta çalışır, tamamen ücretsizdir ve kaynak kodu herkese açıktır. Satılması yasaktır.
+AI Panel, yapay zekâ araçlarını komut ezberlemeden kullanabilmen için hazırlandı. Projeni seçip başlat düğmesine bastığında, seçtiğin araç o projenin klasöründe gerçek bir terminalde açılır. Uygulama tamamen ücretsizdir ve kaynak kodu herkese açıktır. Windows sürümünü şimdi indirebilirsin, macOS sürümü ise daha sonra eklenecek. Satılması yasaktır.
 
 > AI Panel bağımsız bir projedir. Anthropic, OpenAI veya Google ile bir bağlantısı yoktur ve bu şirketler tarafından desteklenmez.
 >
@@ -61,7 +61,9 @@ Uygulamayı kaldırırken verilerinin de silinip silinmeyeceği sorulur ve varsa
 
 ### macOS (12 ve üzeri)
 
-`.dmg` dosyasını aç ve AI Panel'i Applications klasörüne sürükle. macOS uygulamanın açılmasını engellerse **Sistem Ayarları → Gizlilik ve Güvenlik** bölümüne girip **Yine de Aç** düğmesine bas. Uygulama Intel işlemcili Mac'lerde denendi, Apple işlemcili Mac'lerde ise henüz denenmedi.
+> macOS sürümü henüz yayımlanmadı. Hazır olduğunda `.dmg` dosyası Releases sayfasına eklenecek. Beklemek istemezsen uygulamayı kendi Mac'inde [kaynak koddan derleyebilirsin](#kaynak-koddan-derleme).
+
+Dosya yayımlandığında `.dmg` dosyasını aç ve AI Panel'i Applications klasörüne sürükle. macOS uygulamanın açılmasını engellerse **Sistem Ayarları → Gizlilik ve Güvenlik** bölümüne girip **Yine de Aç** düğmesine bas. Uygulama Intel işlemcili Mac'lerde denendi, Apple işlemcili Mac'lerde ise henüz denenmedi.
 
 ### İndirdiğin dosyayı doğrulama
 
