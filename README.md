@@ -65,9 +65,9 @@ When you uninstall the app, you are asked whether to delete your data as well, a
 
 Once it is available, open the `.dmg` file and drag AI Panel to the Applications folder. If macOS blocks the app, go to **System Settings → Privacy & Security** and click **Open Anyway**. The app has been tested on Intel Macs, but not yet on Macs with Apple silicon.
 
-### Check your download
+### Check your download (optional)
 
-Every release comes with a `.sha256` file. To make sure your download is complete and has not been changed, run the command below in PowerShell and compare the result with the value in that file.
+You can install the app without this step. Every release comes with a `.sha256` file. To make sure your download is complete and has not been changed, run the command below in PowerShell and compare the result with the value in that file.
 
 ```powershell
 Get-FileHash .\AIPanel-Setup-x.y.z.exe -Algorithm SHA256

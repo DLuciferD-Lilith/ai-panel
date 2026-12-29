@@ -65,9 +65,9 @@ Uygulamayı kaldırırken verilerinin de silinip silinmeyeceği sorulur ve varsa
 
 Dosya yayımlandığında `.dmg` dosyasını aç ve AI Panel'i Applications klasörüne sürükle. macOS uygulamanın açılmasını engellerse **Sistem Ayarları → Gizlilik ve Güvenlik** bölümüne girip **Yine de Aç** düğmesine bas. Uygulama Intel işlemcili Mac'lerde denendi, Apple işlemcili Mac'lerde ise henüz denenmedi.
 
-### İndirdiğin dosyayı doğrulama
+### İndirdiğin dosyayı doğrulama (isteğe bağlı)
 
-Her sürümle birlikte bir `.sha256` dosyası yayımlanır. İndirdiğin dosyanın bozulmadığından ve değiştirilmediğinden emin olmak için PowerShell'de aşağıdaki komutu çalıştırıp çıkan değeri bu dosyadaki değerle karşılaştırabilirsin.
+Bu adım zorunlu değildir, uygulama bunu yapmadan da kurulur. Her sürümle birlikte bir `.sha256` dosyası yayımlanır. İndirdiğin dosyanın bozulmadığından ve değiştirilmediğinden emin olmak için PowerShell'de aşağıdaki komutu çalıştırıp çıkan değeri bu dosyadaki değerle karşılaştırabilirsin.
 
 ```powershell
 Get-FileHash .\AIPanel-Setup-x.y.z.exe -Algorithm SHA256
