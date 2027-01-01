@@ -1,5 +1,5 @@
 // "/" komut listesi: kurulu Claude Code'dan okunur (sürüm güncellenince liste de güncellenir),
-// + kullanıcının kendi komutları (~/.claude/commands, <proje>/.claude/commands) ve skill'leri.
+// + kullanıcının kendi komutları (<Claude ayar klasörü>/commands, <proje>/.claude/commands) ve skill'leri.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -349,7 +349,8 @@ function skilller(kok) {
   return out;
 }
 
-async function liste(cwd, veriDir, ortam) {
+// anaKlasor: Claude Code'un ayar klasörü (veriler panelin yanındaysa orası, değilse ~/.claude)
+async function liste(cwd, veriDir, ortam, anaKlasor) {
   const [taranan, yanit] = await Promise.all([yerlesik(veriDir), sor(ortam)]);
   const yer = { ...taranan };
   const yetenek = [];   // kullanıcının, hesabın ve eklentilerin skill'leri
@@ -370,7 +371,7 @@ async function liste(cwd, veriDir, ortam) {
     ekle(ad, TR[ad] ? TR[ad][0] : 'Diğer', TR[ad] ? TR[ad][1] : ac);
   }
   for (const ad of TEMEL) if (TR[ad]) ekle(ad, TR[ad][0], TR[ad][1]);
-  const ev = path.join(os.homedir(), '.claude');
+  const ev = anaKlasor || path.join(os.homedir(), '.claude');
   const kaynaklar = [path.join(ev, 'commands'), cwd && path.join(cwd, '.claude', 'commands')].filter(Boolean);
   for (const k of kaynaklar) for (const c of kendiKomutlari(k)) ekle(c.ad, 'Kendi komutların', c.aciklama);
   for (const k of [path.join(ev, 'skills'), cwd && path.join(cwd, '.claude', 'skills')].filter(Boolean)) {

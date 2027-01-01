@@ -991,7 +991,7 @@ ipc('disari', (url, tarayici) => disari(url, tarayici));
 ipc('pano:oku', () => clipboard.readText());
 ipc('pano:yaz', (t) => clipboard.writeText(String(t)));
 const soruOrtami = () => ({ ...temizOrtam(), ...hesapOrtami(aktifHesap()) });
-ipc('komutlar', (cwd) => komutlar.liste(klasorMu(cwd) ? cwd : null, app.getPath('userData'), soruOrtami()));
+ipc('komutlar', (cwd) => komutlar.liste(klasorMu(cwd) ? cwd : null, app.getPath('userData'), soruOrtami(), ANA_KLASOR));
 ipc('modeller', (zorla) => modeller.liste(app.getPath('userData'), !!zorla, soruOrtami()));
 ipc('ev', () => os.homedir());
 
@@ -1016,7 +1016,7 @@ process.stdin.on('data', (d) => { girdi += d; }).on('end', () => {
     }
   } catch { /* veri yok */ }
   try {
-    const s = JSON.parse(fs.readFileSync(path.join(os.homedir(), '.claude', 'settings.json'), 'utf8').replace(/^\uFEFF/, '')).statusLine;
+    const s = JSON.parse(fs.readFileSync(path.join(process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude'), 'settings.json'), 'utf8').replace(/^\uFEFF/, '')).statusLine;
     if (s && s.command) {
       const o = spawnSync(s.command, { input: girdi, shell: true, encoding: 'utf8', timeout: 5000 });
       if (o.stdout) process.stdout.write(o.stdout);
@@ -1041,7 +1041,7 @@ function durumSatiri() {
   return { type: 'command', command: `"${node}" "${betik.split(path.sep).join('/')}"`, padding: 0 };
 }
 
-// Bugün harcanan token: ~/.claude/projects altındaki konuşma kayıtlarında (jsonl) her yanıtın usage alanı
+// Bugün harcanan token: ana hesabın klasöründe (ANA_KLASOR) projects altındaki konuşma kayıtlarında (jsonl) her yanıtın usage alanı
 // toplanır. Yalnızca bugün değişen dosyalar okunur; boyutu değişmeyen dosyanın sonucu önbellekten gelir.
 const kayitOnbellek = new Map();   // yol -> { boyut, gun, mesajlar: Map(id -> usage) }
 
@@ -1094,7 +1094,7 @@ async function bugunkuTokenler(hesap) {
   const bugun = new Date(); bugun.setHours(0, 0, 0, 0);
   const gun = gunAnahtari(bugun);
   const dosyalar = [];
-  await kayitDosyalari(path.join(os.homedir(), '.claude', 'projects'), 0, bugun.getTime(), dosyalar);
+  await kayitDosyalari(path.join(ANA_KLASOR, 'projects'), 0, bugun.getTime(), dosyalar);
   const tum = new Map();
   for (const [p, boyut] of dosyalar) {
     let c = kayitOnbellek.get(p);
